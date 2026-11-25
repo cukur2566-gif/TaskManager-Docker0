@@ -1,0 +1,41 @@
+
+# Laravel environment
+.env
+.env.*
+!.env.example
+
+# PHP dependencies
+/vendor/
+
+# Node dependencies
+/node_modules/
+
+# Laravel generated files
+/storage/*.key
+/storage/logs/*
+/bootstrap/cache/*.php
+
+# SQLite database
+*.sqlite
+*.sqlite3
+
+# Go binaries
+/src/go-backend/go-backend.exe
+/src/go-backend/go-backend
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docker local files
+*.log
+# Laravel local files
+/src/laravel-app/.env
+/src/laravel-app/database/*.sqlite
+/src/laravel-app/database/*.sqlite3
+/src/laravel-app/storage/logs/*
+/src/laravel-app/storage/framework/cache/*
+/src/laravel-app/storage/framework/sessions/*
+/src/laravel-app/storage/framework/views/*

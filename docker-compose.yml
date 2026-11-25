@@ -1,0 +1,42 @@
+
+services:
+  laravel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taskmanager-laravel
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      GO_API_URL: http://go-backend:8080
+    volumes:
+      - laravel_data:/data
+    depends_on:
+      go-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  go-backend:
+    build:
+      context: ./src/go-backend
+    container_name: taskmanager-go
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  laravel_data:
