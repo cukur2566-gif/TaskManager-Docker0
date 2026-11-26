@@ -1,0 +1,30 @@
+
+name: Go Backend CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    name: Build and Test Go Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: src/go-backend/go.mod
+
+      - name: Build Go Backend
+        working-directory: src/go-backend
+        run: go build ./...
+
+      - name: Run Go Tests
+        working-directory: src/go-backend
+        run: go test ./...
