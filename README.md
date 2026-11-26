@@ -242,13 +242,5 @@ Docker Compose connects both services through an internal Docker network.
 
 
 
-\## Author
 
-
-
-\*\*Abdullah Elkurd\*\*
-
-
-
-GitHub: https://github.com/cukur2566-gif
 
