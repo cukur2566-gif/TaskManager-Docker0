@@ -241,6 +241,43 @@ The project runs two independent services:
 Docker Compose connects both services through an internal Docker network.
 
 
+## Automation Scripts (Windows)
+
+The project includes Windows Batch scripts to simplify Docker operations and application testing.
+
+Run the following commands from the project root directory:
+
+| Command | Description |
+| --- | --- |
+| `scripts\build.bat` | Build Docker images |
+| `scripts\start.bat` | Start application containers |
+| `scripts\stop.bat` | Stop application containers |
+| `scripts\status.bat` | Display container status |
+| `scripts\test.bat` | Run application smoke tests |
+
+### Quick Start
+
+```cmd
+scripts\build.bat
+scripts\start.bat
+scripts\status.bat
+scripts\test.bat
+```
+
+### Stop the Application
+
+```cmd
+scripts\stop.bat
+```
+
+The smoke tests verify:
+
+- Go Backend health endpoint.
+- Go Tasks API availability.
+- Laravel web application availability.
+
+All five scripts have been tested successfully on Windows.
+
 
 
 
