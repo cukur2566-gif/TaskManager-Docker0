@@ -8,9 +8,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      APP_ENV: local
-      APP_DEBUG: "true"
-      APP_URL: http://localhost:8000
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://13.48.123.130:8000
       DB_CONNECTION: sqlite
       DB_DATABASE: /data/database.sqlite
       SESSION_DRIVER: file
@@ -29,7 +29,7 @@ services:
       context: ./src/go-backend
     container_name: taskmanager-go
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
       interval: 10s
